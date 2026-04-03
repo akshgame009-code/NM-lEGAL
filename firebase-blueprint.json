@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "Service": {
+      "title": "Service",
+      "description": "A legal service offered by the business.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "icon": { "type": "string" },
+        "price": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["title", "description"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "A service booking from a customer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "propertyType": { "type": "string" },
+        "serviceId": { "type": "string" },
+        "preferredDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "contacted", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "serviceId"]
+    },
+    "BlogPost": {
+      "title": "Blog Post",
+      "description": "A legal tip or guide.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "excerpt": { "type": "string" },
+        "slug": { "type": "string" },
+        "author": { "type": "string" },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "seoTitle": { "type": "string" },
+        "seoDescription": { "type": "string" }
+      },
+      "required": ["title", "content", "slug"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Customer review.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "rating": { "type": "number" },
+        "text": { "type": "string" },
+        "location": { "type": "string" }
+      },
+      "required": ["name", "rating", "text"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Global website settings.",
+      "type": "object",
+      "properties": {
+        "primaryColor": { "type": "string" },
+        "secondaryColor": { "type": "string" },
+        "accentColor": { "type": "string" },
+        "whatsappNumber": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "address": { "type": "string" },
+        "heroHeadline": { "type": "string" },
+        "heroSubheadline": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "services": { "schema": "Service", "description": "List of services" },
+    "bookings": { "schema": "Booking", "description": "Customer bookings" },
+    "blogPosts": { "schema": "BlogPost", "description": "Legal guides and tips" },
+    "testimonials": { "schema": "Testimonial", "description": "Customer reviews" },
+    "settings": { "schema": "Settings", "description": "Global configurations" }
+  }
+}
